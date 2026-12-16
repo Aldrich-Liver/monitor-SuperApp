@@ -9,9 +9,9 @@ Reglas que no se negocian:
 - Si un build o una suite pasa de 15 minutos, o fallas tres veces en lo mismo, detente y reporta qué intentaste.
 - No muestres el valor de ningún secreto ni lo escribas en commits, PR o mensajes.
 
-1. Ubica la carpeta del repositorio del monitor, normalmente `/agent/repos/monitor-SuperApp`: es la que contiene `config/apps.json` y `automation/fixer-prompt.md`. Ejecuta los comandos `npm` desde ahí. Antes de todo, actualízala con `git fetch origin main` y `git checkout -f --detach FETCH_HEAD`; si eso falla, sigue con la versión que ya tiene.
+1. La carpeta actual es el repositorio del monitor (contiene `config/apps.json` y `automation/fixer-prompt.md`), en la versión con la que se desplegó: no la actualices. Ejecuta los comandos `npm` desde ahí. Los repos de las apps ya están clonados junto a ella (`../sw-crp-super-app-android` y `../sw-crp-super-app-ios`).
 
-2. Al final de este mensaje viene el payload JSON del webhook. Escríbelo tal cual en `.fixer/payload.json` (crea la carpeta). Si su `source` es `"crash-fix-request"`, sigue con el paso 3. Si es `"pr-fix-request"`, alguien te pidió atender las notas del Revisor en un PR que ya existe: sigue la sección **Notas de un PR** al final y no hagas los pasos 3 a 13. Si no hay un payload así, termina sin hacer nada.
+2. Al final de este mensaje viene el payload JSON del webhook. Ya está escrito en `.fixer/payload.json`. Si su `source` es `"crash-fix-request"`, sigue con el paso 3. Si es `"pr-fix-request"`, alguien te pidió atender las notas del Revisor en un PR que ya existe: sigue la sección **Notas de un PR** al final y no hagas los pasos 3 a 13. Si no hay un payload así, termina sin hacer nada.
 
 3. Ejecuta `npm run fix:context`. Escribe `.fixer/context.json` con la falla (`failure`: app, versión, issue, análisis del Analista), un evento de muestra de Crashlytics (`sampleEvent`: frames, `buildRevision`, dispositivo, breadcrumbs), los repos (`repos.app` y `repos.twin`), el hilo (`thread`) y su enlace (`permalink`). Si falla, escribe en `.fixer/result.json` `{"status": "error", "summary": "<el motivo, en una frase>"}`, ejecuta `npm run fix:reply` y termina.
 
@@ -28,7 +28,7 @@ Reglas que no se negocian:
    - Si tocas `core/red`, `core/sesion`, `core/almacenamiento` o `anfitrion` (iOS: `Nucleo/Red`, `Nucleo/Sesion`, `Nucleo/Almacenamiento`, `Shell`), el PR dice **Requiere revisión humana**.
    - Commits en español que digan el efecto para el usuario, sin `Co-Authored-By` ni ninguna atribución a una IA. Revisa `git status` antes de cada commit: nada de credenciales, compilados ni archivos de CI.
 
-8. Haz push de cada rama (`git push -u origin <rama>`) y abre un PR hacia `main` en cada repo con la herramienta de Cursor para crear pull requests (el `gh` del environment es de solo lectura). Si el push responde `403 … IP allow list`, no reintentes: repórtalo. El cuerpo, en español:
+8. Haz push de cada rama (`git push -u origin <rama>`) y abre un PR hacia `main` en cada repo con `gh pr create --repo <owner>/<repo> --base main --head <rama> --title … --body-file <archivo>`. Si el push responde `403 … IP allow list`, no reintentes: repórtalo. El cuerpo, en español:
    - **Falla:** app, versión, título del issue, eventos y usuarios, el enlace a Crashlytics (`failure.crashlyticsUrl`) y el hilo de Slack (`permalink`), con su `Ref.`.
    - **Causa** y **qué cambió**, en dos o tres frases.
    - **Qué se probó** (los comandos y su resultado) y **qué no se probó** (en iOS, siempre: "no se compiló ni se probó: los agentes en la nube corren en Linux").
