@@ -22,12 +22,13 @@
   },
   "settings": {
     "org_deploy_enabled": false,
-    "socket_mode_enabled": true,
+    "socket_mode_enabled": false,
     "token_rotation_enabled": false,
     "event_subscriptions": {
       "bot_events": [
         "app_mention"
-      ]
+      ],
+      "request_url": "https://SERVICIO_URL/slack/corrector"
     },
     "interactivity": {
       "is_enabled": false

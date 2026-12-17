@@ -1,0 +1,13 @@
+.git
+node_modules
+agentes
+test
+.monitor
+.analyst
+.reviewer
+.fixer
+.tester
+.prs
+.nube-estado
+.env*
+*.log

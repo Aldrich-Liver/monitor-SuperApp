@@ -4,7 +4,13 @@ Revisa cada hora la última versión de Super App y Contacto Logístico (Android
 
 Para el equipo: cómo pedir revisiones y correcciones, y cuánto esperar, en [COMO-USAR.md](COMO-USAR.md).
 
-Funciona con seis automatizaciones de Cursor en el environment **Super App** y un agente que escucha a los bots en Slack:
+> **Ahora corre en Google Cloud con Claude (Vertex AI), no en Cursor.** El servicio, los trabajos, el
+> costo y el despliegue están en [nube/DESPLIEGUE.md](nube/DESPLIEGUE.md). Lo que sigue describe el
+> comportamiento, que no cambió. Donde dice "automatización de Cursor", hoy es un Cloud Run Job;
+> donde dice "Send to Slack", hoy publica el bot del monitor; y la carpeta `agentes/` (bots del Agent
+> SDK de Cursor) ya no se despliega.
+
+Funciona con seis automatizaciones y un servicio que escucha a los bots en Slack:
 
 1. **Monitor Crashlytics**, programada cada hora. `npm run check` lee Crashlytics, `npm run bugs` lleva el seguimiento de cada falla y `npm run render` escribe un mensaje por cada falla nueva y, cada mañana, el resumen de las fallas abiertas, que Cursor publica con la herramienta Send to Slack. Luego `npm run notify` encuentra cada mensaje por su `Ref. CR-…`, abre su hilo, arroba al Analista y lo activa por webhook, publica los avisos de seguimiento y responde bajo el resumen con los enlaces a cada hilo.
 2. **Analista Crashlytics**, activada por webhook. Ejecuta `npm run details`, lee el código del commit con el que se compiló la versión y escribe la causa y la solución propuesta en palabras simples. Con `npm run reply` responde en el hilo de cada falla.

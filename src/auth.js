@@ -1,5 +1,6 @@
 import { createSign } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { enCloudRun, tokenCuentaServicio } from "../nube/gcp.js";
 
 const SCOPE = "https://www.googleapis.com/auth/cloud-platform";
 
@@ -75,6 +76,11 @@ export async function getAccessToken() {
     return cached;
   }
   const sa = loadServiceAccount();
+  if (!sa && enCloudRun()) {
+    // En Cloud Run, la cuenta de servicio del trabajo (con Firebase Crashlytics Viewer).
+    cached = await tokenCuentaServicio();
+    return cached;
+  }
   if (!sa) {
     throw new Error(
       "Faltan credenciales de Firebase: define FIREBASE_TOKEN (de `firebase login:ci`), " +
