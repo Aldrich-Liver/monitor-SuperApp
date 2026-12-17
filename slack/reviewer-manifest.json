@@ -28,7 +28,7 @@
       "bot_events": [
         "app_mention"
       ],
-      "request_url": "https://SERVICIO_URL/slack/revisor"
+      "request_url": "https://agentes-servicio-393935496247.us-east4.run.app/slack/revisor"
     },
     "interactivity": {
       "is_enabled": false

@@ -28,7 +28,7 @@
       "bot_events": [
         "app_mention"
       ],
-      "request_url": "https://SERVICIO_URL/slack/corrector"
+      "request_url": "https://agentes-servicio-393935496247.us-east4.run.app/slack/corrector"
     },
     "interactivity": {
       "is_enabled": false
